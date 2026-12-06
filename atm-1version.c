@@ -1,24 +1,39 @@
 #include <stdio.h>
+#include <windows.h>
+int menu(void) {
+int choice;
+printf("1.Withdrawl       2.Deposit \n3.Check-Balance   4.Reset atmpin\n5.Transaction-list");
+scanf("%d", &choice);
+return choice;	
+}
 int main() {
 int original_pin=789; int p1; int enter=0;
 int i=0,j=0;
 int amount=50000; int choice;
+system("color B");
+printf("\n\n");
+printf(" *  WELCOME TO THE ATM   *\n");
+printf(" *******************\n");
+Beep(523,200);
+Beep(659,200);
+Beep(784,200);
+Beep(1046,400);
+printf("Swagat | Adaab | Vanakkam :)\n\n");
 int W[4]={0,0,0,0},D[4]={0,0,0,0};
 printf("enter your  atm pin");
 scanf("%d",&p1);
 while(original_pin!=p1) {
-printf("wrong pin! Try again");
+printf("wrong pin! Try again\n");
 enter++;
-printf("enter your pin again:");
+printf("enter your pin again\n:");
 scanf("%d",&p1);
 if(enter==2) {
-printf("Card is blocked !! Try again after 24 hours:");	
+printf("Card is blocked !! Try again after 24 hours\n:");	
 return 0;	
 }
 }
-while(1) {
-printf("1.withdraw 2.deposit 3.check balance 4.reset atm pin 5.transaction list 6.exit\n");
-scanf("%d", &choice);	
+do {
+	choice=menu();
 switch(choice) {
 case 1: int w_amount;	
 printf("enter the amount you want to withdraw\n");
@@ -73,12 +88,19 @@ int ans;
 printf("\nwant to make more transaction? press any key except 0:\n");
 scanf("%d",&ans);
 if(ans==0) {
-printf("Thank You");
-break;	
+system("color D");
+printf("\n*****THANK YOU*****\n");
+printf(":) Visit Again :) \n");
+Beep(523, 200); 
+Beep(659, 200);
+Beep(784, 400);
+
+
+return 0;
 }
 else {
 continue;	
 }
-}
+} while(1);
 return 0;
 }
