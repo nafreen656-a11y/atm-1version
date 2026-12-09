@@ -1,107 +1,137 @@
 //ATM project - 1version -PR practice by Afreen
 #include <stdio.h>
 #include <windows.h>
+int balance=95000; int original_pin=1414; int new_pin; int pin;
+int w[5]={0,0,0,0,0}; int d[5]={0,0,0,0,0};
+int w_count=0,d_count=0;
 int menu(void) {
-int choice;
-printf("1.Withdrawl       2.Deposit \n3.Check-Balance   4.Reset atmpin\n5.Transaction-list");
-scanf("%d", &choice);
-return choice;	
+	int choice;
+	printf(" 1.menu\n 2.withdradaw\n 3.deposit\n 4.check_balance\n 5.Reset_pin\n 6.Transaction_list\n 7.Exit\n");
+	scanf("%d", &choice);
+	return choice;
+}
+void withdraw(void) {
+	int w_amount;
+	printf("enter the amount you want to withdraw");
+	scanf("%d", &w_amount);
+	if(w_amount>balance) {
+		printf("Insufficient balance\n");
+		return ;
+	}
+	else {
+		if(w_count<5) {
+			w[w_count]=w_amount;
+			w_count++;
+		}
+		else {
+			int a;
+			for(a=0; a<4; a++) {
+				w[a]=w[a+1];
+			}
+			w[4]=w_amount;
+		}
+			}
+		balance=balance -w_amount;
+		printf("the available balance is %d\n",balance);
+		return ;
+}
+void deposit(void) {
+	int d_amount;
+	printf("enter the amount you want to deposit\n");
+	scanf("%d", &d_amount);
+	if(d_count<5) {
+		d[d_count]=d_amount;
+		d_count++;
+	}
+	else {
+		int b;
+		for(b=0; b<4; b++) {
+			d[b]=d[b+1];
+			}
+		d[4]=d_amount;
+		}
+		balance=balance+d_amount;
+		printf("the available balance is %d\n", balance);
+		return ;
+	}
+void check_balance(void) {
+    printf("the available amount in your account is %d\n", balance);
+	return ;    
+}
+void Transaction_list(void) {
+	int i,j;
+	for( i=0; i<w_count && i<5; i++) {
+		printf("the withdraw amount is %d\n",w[i]);
+	}
+	for(j=0; j<d_count && j<5; j++) {
+		printf("the deposit amount is %d\n", d[j]);
+	}
+	return ;
+}
+void Reset_pin(void) {
+		printf("enter the new pin\n");
+	    scanf("%d", &new_pin);
+	return ;
 }
 int main() {
-int original_pin=789; int p1; int enter=0;
-int i=0,j=0;
-int amount=50000; int choice;
-system("color B");
-printf("\n\n");
-printf(" *  WELCOME TO THE ATM   *\n");
-printf(" *******************\n");
-Beep(523,200);
-Beep(659,200);
-Beep(784,200);
-Beep(1046,400);
-printf("Swagat | Adaab | Vanakkam :)\n\n");
-int W[4]={0,0,0,0},D[4]={0,0,0,0};
-printf("enter your  atm pin");
-scanf("%d",&p1);
-while(original_pin!=p1) {
-printf("wrong pin! Try again\n");
-enter++;
-printf("enter your pin again\n:");
-scanf("%d",&p1);
-if(enter==2) {
-printf("Card is blocked !! Try again after 24 hours\n:");	
-return 0;	
-}
-}
-do {
-	choice=menu();
-switch(choice) {
-case 1: int w_amount;	
-printf("enter the amount you want to withdraw\n");
-scanf("%d", &w_amount);
-amount=amount-w_amount;
-if(i<5) {
-W[i]=w_amount;
-i++; }
-else {
-for(int a=0; a<4; a++){
-W[a]=W[a+1];	
-}	
-W[4]=w_amount;
-}
-printf("the available balance is %d\n",amount);
-break;
-case 2: int d_amount;
-printf("enter the amount you want to deposit\n");
-scanf("%d", &d_amount);
-amount=amount+d_amount;
-if(j<5) {
-D[j]=d_amount;
-j++; }
-else {
-
-for(int a=0; a<4; a++){
-D[a]=D[a+1];	
-}	
-D[4]=d_amount;
-}
-printf("the available balance is %d\n",amount);
-break;
-case 3: 
-printf("The Current balance in your account is %d\n",amount);
-break;
-case 4:
-int new_pin;
-printf("Want to change your pin !just enter the new pin, Do Remmember your pin\n");
-scanf("%d",&new_pin);
-original_pin= new_pin;
-break;	
-case 5:
-printf("The recent withdraws are:\t");
-for(int k=0;k<i&&k<5; k++)	{
-printf("%d\t",W[k]);}
-printf("\nThe recent deposits are:\t");	
-for(int m=0; m<j&&m<5; m++) {
-printf("%d",D[m]);	
-}
-}
-int ans;
-printf("\nwant to make more transaction? press any key except 0:\n");
-scanf("%d",&ans);
-if(ans==0) {
-system("color D");
-printf("\n*****THANK YOU*****\n");
-printf(":) Visit Again :) \n");
-Beep(523, 200); 
-Beep(659, 200);
-Beep(784, 400);
-
+	int enter=0; int choice; int ans;
+	system("color B");
+	printf("\n\n");
+	printf("************WELCOME TO THE ATM************\n\n");
+		Beep(523,200);
+		Beep(659,200);
+		Beep(784,200);
+		Beep(1046,400);
+	
+		printf("enter the original pin\n");
+	    scanf("%d", &pin);		
+		while(pin!=original_pin) {
+		printf("enter the pin again");
+		scanf("%d",&pin);
+		enter++;
+	    if(enter==3) {
+	    	printf("the card is blocked !! please try again after 24 hours\n");
+	    	return ;
+	}
+		}  
+	while(1) {
+		choice=menu();
+	switch(choice) {
+		case 1:
+			menu();
+			break;
+		case 2:
+			withdraw();
+			break;
+		case 3:
+			deposit();
+			break;
+		case 4:
+			check_balance();
+			break;
+		case 5:
+			Reset_pin();
+			printf("your pin has been successfully changed");
+			break;
+		case 6:
+			Transaction_list();
+			break;
+		case 7:		
+		printf("Want to make more transaction, if yes enter any key except 0:\n");
+		scanf("%d", &ans);	
+		if(ans==0) {
+			system("color D");
+			printf("\n***********THANK YOU**************\n");
+			printf("DON'T FORGET TO KEEP YOUR ATM BACK \n");
+			Beep(523,200);
+			Beep(659,200);
+			Beep(784,400);
+			return ;
+		}
+		
+		}
+	}
 
 return 0;
 }
-else {
-continue;	
-}
-} while(1);
-return 0;
-}
+
